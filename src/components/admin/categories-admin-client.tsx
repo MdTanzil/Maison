@@ -11,6 +11,7 @@ import {
 import { useStore } from '@/components/storefront/store-provider';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { LoadingButton } from '@/components/ui/loading-button';
+import { ImageUploadField } from './image-upload';
 
 type PendingConfirm = {
   title: string;
@@ -27,6 +28,7 @@ type CategoryRow = {
   description: string;
   parentId: string | null;
   parentName: string | null;
+  imageUrl: string | null;
   isActive: boolean;
   productCount: number;
 };
@@ -36,6 +38,7 @@ type BrandRow = {
   name: string;
   slug: string;
   description: string;
+  logoUrl: string | null;
   isActive: boolean;
   productCount: number;
 };
@@ -83,9 +86,11 @@ export function CategoriesAdminClient({
   const [catName, setCatName] = useState('');
   const [catDesc, setCatDesc] = useState('');
   const [catParentId, setCatParentId] = useState('');
+  const [catImageUrl, setCatImageUrl] = useState('');
 
   const [brandName, setBrandName] = useState('');
   const [brandDesc, setBrandDesc] = useState('');
+  const [brandLogoUrl, setBrandLogoUrl] = useState('');
 
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,12 +99,14 @@ export function CategoriesAdminClient({
       const res = await upsertCategoryAction({
         name: catName,
         description: catDesc,
+        imageUrl: catImageUrl || undefined,
         parentId: catParentId || null,
       });
       if (res.ok) {
         showToast('Category Saved', `Added "${catName}" to catalog hierarchy.`);
         setCatName('');
         setCatDesc('');
+        setCatImageUrl('');
         const saved = res.category;
         if (saved) {
           setCategoryRows((rows) => {
@@ -139,11 +146,13 @@ export function CategoriesAdminClient({
       const res = await upsertBrandAction({
         name: brandName,
         description: brandDesc,
+        logoUrl: brandLogoUrl || undefined,
       });
       if (res.ok) {
         showToast('Brand Saved', `Added "${brandName}" to brands.`);
         setBrandName('');
         setBrandDesc('');
+        setBrandLogoUrl('');
         const saved = res.brand;
         if (saved) {
           setBrandRows((rows) =>
@@ -183,7 +192,15 @@ export function CategoriesAdminClient({
                   key={c.id}
                   className="py-3 flex items-center justify-between gap-4"
                 >
-                  <div className="min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {c.imageUrl && (
+                      <img
+                        src={c.imageUrl}
+                        alt={c.name}
+                        className="h-10 w-10 rounded-lg object-cover border border-[#E8E0D9] shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-bold text-[#2F4156]">{c.name}</span>
                       {c.parentName && (
@@ -196,6 +213,7 @@ export function CategoriesAdminClient({
                       </span>
                     </div>
                     <p className="text-[#52606D] mt-0.5">{c.description}</p>
+                    </div>
                   </div>
                   <button
                     type="button"
@@ -224,9 +242,18 @@ export function CategoriesAdminClient({
             <div className="divide-y divide-[#E8E0D9] text-xs">
               {brandRows.map((b) => (
                 <div key={b.id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {b.logoUrl && (
+                      <img
+                        src={b.logoUrl}
+                        alt={b.name}
+                        className="h-10 w-10 rounded-lg object-cover border border-[#E8E0D9] shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0">
                     <p className="font-bold text-[#2F4156]">{b.name}</p>
                     <p className="text-[#52606D]">{b.description}</p>
+                    </div>
                   </div>
                   <span className="rounded-full bg-[#F5F1EE] px-2.5 py-1 font-semibold text-[#567C8D] shrink-0 whitespace-nowrap">
                     {b.productCount} pieces
@@ -287,6 +314,12 @@ export function CategoriesAdminClient({
                 className="w-full rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2"
               />
             </div>
+            <ImageUploadField
+              kind="categories"
+              label="Category Image"
+              value={catImageUrl}
+              onChange={setCatImageUrl}
+            />
             <LoadingButton
               type="submit"
               loading={savingCategory}
@@ -319,6 +352,12 @@ export function CategoriesAdminClient({
               onChange={(e) => setBrandDesc(e.target.value)}
               placeholder="Brand heritage & notes"
               className="w-full rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2"
+            />
+            <ImageUploadField
+              kind="brands"
+              label="Brand Logo"
+              value={brandLogoUrl}
+              onChange={setBrandLogoUrl}
             />
             <LoadingButton
               type="submit"

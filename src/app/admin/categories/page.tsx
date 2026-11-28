@@ -35,6 +35,7 @@ export default async function AdminCategoriesPage() {
         name: c.name,
         slug: c.slug,
         description: c.description || '',
+        imageUrl: c.imageUrl || null,
         parentId: c.parentId,
         parentName: c.parent?.name || null,
         isActive: c.isActive,
@@ -45,6 +46,7 @@ export default async function AdminCategoriesPage() {
         name: b.name,
         slug: b.slug,
         description: b.description || '',
+        logoUrl: b.logoUrl || null,
         isActive: b.isActive,
         productCount: b._count.products,
       }))}

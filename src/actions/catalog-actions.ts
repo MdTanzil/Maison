@@ -18,6 +18,11 @@ export async function upsertProductAction(rawInput: Record<string, unknown>) {
   }
 
   const data = parsed.data;
+  const imageList = (
+    Array.isArray(data.imageUrls) && data.imageUrls.length > 0
+      ? data.imageUrls
+      : [data.imageUrl, data.secondaryImageUrl]
+  ).filter(Boolean) as string[];
   const slug = data.slug ? slugify(data.slug) : slugify(data.title);
 
   // Check duplicate SKU
@@ -80,7 +85,7 @@ export async function upsertProductAction(rawInput: Record<string, unknown>) {
     });
 
     await prisma.productImage.deleteMany({ where: { productId: data.id } });
-    const imagesToCreate = [data.imageUrl, data.secondaryImageUrl].filter(Boolean) as string[];
+    const imagesToCreate = imageList;
     for (let i = 0; i < imagesToCreate.length; i++) {
       await prisma.productImage.create({
         data: {
@@ -150,9 +155,7 @@ export async function upsertProductAction(rawInput: Record<string, unknown>) {
         seoTitle: data.seoTitle || data.title,
         seoDescription: data.seoDescription || data.shortDescription || '',
         images: {
-          create: [data.imageUrl, data.secondaryImageUrl]
-            .filter(Boolean)
-            .map((url, idx) => ({
+          create: imageList.map((url, idx) => ({
               url: url as string,
               altText: data.title,
               isPrimary: idx === 0,
@@ -583,6 +586,7 @@ export async function upsertCategoryAction(data: {
       slug: saved.slug,
       description: saved.description || '',
       parentId: saved.parentId,
+      imageUrl: saved.imageUrl || null,
       isActive: saved.isActive,
       productCount,
     },
@@ -669,6 +673,7 @@ export async function upsertBrandAction(data: {
       name: saved.name,
       slug: saved.slug,
       description: saved.description || '',
+      logoUrl: saved.logoUrl || null,
       isActive: saved.isActive,
       productCount,
     },

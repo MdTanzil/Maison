@@ -33,6 +33,7 @@ export const productSchema = z.object({
   isBestSeller: z.boolean().default(false),
   imageUrl: z.string().url('Primary image URL must be valid'),
   secondaryImageUrl: z.string().optional().nullable(),
+  imageUrls: z.array(z.string().url('Image URL must be valid')).optional(),
   seoTitle: z.string().optional().nullable(),
   seoDescription: z.string().optional().nullable(),
   variantsJson: z.string().optional(),
