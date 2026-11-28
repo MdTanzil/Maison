@@ -12,6 +12,7 @@ import {
   Trash2,
   CheckSquare,
   Square,
+  Star,
   AlertTriangle,
   Loader2,
   X,
@@ -25,6 +26,7 @@ import {
 import { useStore } from '@/components/storefront/store-provider';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { LoadingButton } from '@/components/ui/loading-button';
+import { uploadImageFile } from './image-upload';
 
 interface AdminProductRow {
   id: string;
@@ -117,10 +119,12 @@ export function ProductsAdminClient({
   const [status, setStatus] = useState<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>('PUBLISHED');
   const [isFeatured, setIsFeatured] = useState(true);
   const [isNewArrival, setIsNewArrival] = useState(true);
-  const [imageUrl, setImageUrl] = useState(
-    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'
-  );
-  const [secondaryImageUrl, setSecondaryImageUrl] = useState('');
+  const [images, setImages] = useState<string[]>([
+    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+  ]);
+  const [newImageUrl, setNewImageUrl] = useState('');
+  const [imageError, setImageError] = useState('');
+  const [uploadingImages, setUploadingImages] = useState(false);
 
   const filtered = products.filter((p) => {
     if (search.trim()) {
@@ -154,10 +158,11 @@ export function ProductsAdminClient({
     setStatus('PUBLISHED');
     setIsFeatured(true);
     setIsNewArrival(true);
-    setImageUrl(
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'
-    );
-    setSecondaryImageUrl('');
+    setImages([
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+    ]);
+    setNewImageUrl('');
+    setImageError('');
     setModalOpen(true);
   };
 
@@ -178,13 +183,72 @@ export function ProductsAdminClient({
     setStatus(p.status);
     setIsFeatured(p.isFeatured);
     setIsNewArrival(p.isNewArrival);
-    setImageUrl(p.imageUrl);
-    setSecondaryImageUrl(p.secondaryImageUrl);
+    setImages([p.imageUrl, p.secondaryImageUrl].filter(Boolean));
+    setNewImageUrl('');
+    setImageError('');
     setModalOpen(true);
+  };
+
+  const addImageByUrl = () => {
+    const url = newImageUrl.trim();
+    if (!url) return;
+    try {
+      const parsed = new URL(url);
+      if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('bad protocol');
+    } catch {
+      setImageError('Enter a valid image URL starting with http:// or https://');
+      return;
+    }
+    if (images.includes(url)) {
+      setImageError('This image is already added.');
+      return;
+    }
+    setImages((prev) => [...prev, url]);
+    setNewImageUrl('');
+    setImageError('');
+  };
+
+  const handleImageFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setUploadingImages(true);
+    setImageError('');
+    const uploaded: string[] = [];
+    const failed: string[] = [];
+    for (const file of Array.from(files)) {
+      try {
+        uploaded.push(await uploadImageFile(file, 'products'));
+      } catch (err) {
+        failed.push(`${file.name}: ${err instanceof Error ? err.message : 'Upload failed'}`);
+      }
+    }
+    if (uploaded.length > 0) {
+      setImages((prev) => [...prev, ...uploaded.filter((u) => !prev.includes(u))]);
+    }
+    if (failed.length > 0) {
+      setImageError(failed.join(' '));
+    }
+    setUploadingImages(false);
+  };
+
+  const setPrimaryImage = (index: number) => {
+    setImages((prev) => {
+      if (index <= 0 || index >= prev.length) return prev;
+      const next = [...prev];
+      const [picked] = next.splice(index, 1);
+      return [picked, ...next];
+    });
+  };
+
+  const removeImage = (index: number) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (images.length === 0) {
+      setImageError('Add at least one product image (upload a file or paste an image URL).');
+      return;
+    }
     setSaving(true);
     const res = await upsertProductAction({
       id: editId,
@@ -204,8 +268,9 @@ export function ProductsAdminClient({
       isFeatured,
       isNewArrival,
       isBestSeller: false,
-      imageUrl,
-      secondaryImageUrl: secondaryImageUrl || null,
+      imageUrls: images,
+      imageUrl: images[0],
+      secondaryImageUrl: images[1] || null,
     });
     setSaving(false);
 
@@ -791,30 +856,96 @@ export function ProductsAdminClient({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-semibold text-[#2F4156] mb-1">
-                    Primary Image URL *
-                  </label>
+              <div>
+                <label className="block font-semibold text-[#2F4156] mb-1">
+                  Product Images *
+                </label>
+                {images.length > 0 && (
+                  <div className="flex flex-wrap gap-3 mb-3">
+                    {images.map((url, idx) => (
+                      <div
+                        key={`${url}-${idx}`}
+                        className="relative w-20 h-20 rounded-lg overflow-hidden border border-[#E8E0D9] bg-[#F5F1EE] shrink-0"
+                      >
+                        <img
+                          src={url}
+                          alt={`Product image ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                        {idx === 0 && (
+                          <span className="absolute top-1 left-1 rounded bg-[#567C8D] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                            Primary
+                          </span>
+                        )}
+                        <div className="absolute bottom-1 right-1 flex gap-1">
+                          {idx !== 0 && (
+                            <button
+                              type="button"
+                              title="Set as primary"
+                              onClick={() => setPrimaryImage(idx)}
+                              className="rounded-full bg-white/90 p-1 text-[#567C8D] shadow hover:bg-white"
+                            >
+                              <Star className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            title="Remove image"
+                            onClick={() => removeImage(idx)}
+                            className="rounded-full bg-white/90 p-1 text-rose-600 shadow hover:bg-white"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex gap-2">
                   <input
                     type="url"
-                    required
-                    value={imageUrl}
-                    onChange={(e) => setImageUrl(e.target.value)}
-                    className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3 py-2"
+                    value={newImageUrl}
+                    onChange={(e) => setNewImageUrl(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addImageByUrl();
+                      }
+                    }}
+                    placeholder="Paste an image URL, e.g. https://…"
+                    className="flex-1 min-w-0 rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3 py-2"
                   />
+                  <button
+                    type="button"
+                    onClick={addImageByUrl}
+                    className="shrink-0 rounded-lg bg-[#567C8D] px-3 py-2 font-semibold text-white hover:bg-[#486878]"
+                  >
+                    Add URL
+                  </button>
                 </div>
-                <div>
-                  <label className="block font-semibold text-[#2F4156] mb-1">
-                    Secondary Image URL
+                <div className="mt-2">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E8E0D9] bg-white px-3 py-2 font-semibold text-[#2F4156] hover:bg-[#F5F1EE]">
+                    <Upload className="h-4 w-4" />
+                    {uploadingImages ? 'Uploading…' : 'Upload images from computer'}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      multiple
+                      disabled={uploadingImages}
+                      onChange={(e) => {
+                        void handleImageFiles(e.target.files);
+                        e.target.value = '';
+                      }}
+                      className="hidden"
+                    />
                   </label>
-                  <input
-                    type="text"
-                    value={secondaryImageUrl}
-                    onChange={(e) => setSecondaryImageUrl(e.target.value)}
-                    className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3 py-2"
-                  />
+                  <span className="ml-2 text-[#52606D]">
+                    JPEG, PNG, WebP or GIF, up to 5MB each.
+                  </span>
                 </div>
+                {imageError && (
+                  <p className="mt-2 font-medium text-rose-600">{imageError}</p>
+                )}
               </div>
 
               <div>
