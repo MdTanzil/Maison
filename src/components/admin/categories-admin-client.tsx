@@ -166,7 +166,7 @@ export function CategoriesAdminClient({
         }
         router.refresh();
       } else {
-        showToast('Cannot Save', res.error || 'Could not save category.', 'error');
+        showToast('Cannot Save', 'Could not save category.', 'error');
       }
     } finally {
       setSavingCategory(false);
