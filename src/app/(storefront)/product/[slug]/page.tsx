@@ -68,23 +68,23 @@ export default async function ProductDetailPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-14">
       {/* Breadcrumb */}
-      <nav className="flex flex-wrap items-center gap-2 text-xs text-[#52606D]">
-        <Link href="/" className="hover:text-[#567C8D]">
+      <nav className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+        <Link href="/" className="hover:text-teal">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-        <Link href="/shop" className="hover:text-[#567C8D]">
+        <Link href="/shop" className="hover:text-teal">
           Shop
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" />
         <Link
           href={`/shop?category=${product.category.slug}`}
-          className="hover:text-[#567C8D]"
+          className="hover:text-teal"
         >
           {product.category.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-        <span className="font-medium text-[#2F4156] truncate max-w-[160px] sm:max-w-[220px]">
+        <span className="font-medium text-navy truncate max-w-[160px] sm:max-w-[220px]">
           {product.title}
         </span>
       </nav>
@@ -139,8 +139,8 @@ export default async function ProductDetailPage({
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="pt-8 border-t border-[#E8E0D9]">
-          <h2 className="font-serif text-2xl font-semibold text-[#2F4156] mb-6">
+        <section className="pt-8 border-t border-beige-shade">
+          <h2 className="font-serif text-2xl font-semibold text-navy mb-6">
             Complementary Atelier Pieces
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

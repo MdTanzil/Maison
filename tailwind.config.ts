@@ -20,7 +20,7 @@ const config: Config = {
         },
         teal: {
           DEFAULT: 'var(--color-muted-teal)',
-          hover: '#486878',
+          hover: 'var(--color-muted-teal-dark)',
           active: '#3C5764',
           light: '#EBF1F4',
         },
@@ -35,6 +35,10 @@ const config: Config = {
         surface: 'var(--color-pure-white)',
         background: 'var(--color-warm-beige)',
         foreground: 'var(--color-text-primary)',
+        ink: {
+          DEFAULT: 'var(--color-text-primary)',
+          soft: 'var(--color-text-secondary)',
+        },
         border: 'var(--color-warm-beige-shade)',
         primary: {
           DEFAULT: 'var(--color-muted-teal)',
@@ -60,8 +64,8 @@ const config: Config = {
         sm: '0.375rem',
       },
       fontFamily: {
-        sans: ['Inter', 'Hind Siliguri', 'Noto Sans Bengali', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-heading)', 'Georgia', 'serif'],
       },
       boxShadow: {
         luxury: '0 2px 12px -2px rgba(47, 65, 86, 0.05)',

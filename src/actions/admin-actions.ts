@@ -8,6 +8,7 @@ import { couponSchema, staffSchema } from '@/lib/validations/schemas';
 import { slugify } from '@/lib/utils';
 import { logStaffActivity } from '@/lib/services/audit';
 import { encryptSecret } from '@/lib/services/credentials';
+import { isHexColor, resolveTheme, type ThemeSettings } from '@/lib/theme';
 import { CourierProvider, OrderStatus } from '@prisma/client';
 import { applyOrderStockTransition } from './order-actions';
 
@@ -543,6 +544,47 @@ export async function updateWebsiteSettingsAction(data: {
     module: 'Administration',
     targetId: 'default',
     description: `Updated global Website & Invoice Settings for ${data.storeName}`,
+  });
+
+  revalidatePath('/', 'layout');
+  revalidatePath('/admin/settings');
+  return { ok: true };
+}
+
+export async function updateThemeSettingsAction(
+  data: ThemeSettings
+): Promise<{ ok: boolean; error?: string }> {
+  await ensureDatabaseReady();
+  const admin = await requirePermission('settings.manage');
+
+  const invalidKeys = (Object.keys(data) as Array<keyof ThemeSettings>).filter(
+    (key) =>
+      key !== 'headingFont' &&
+      key !== 'bodyFont' &&
+      !isHexColor(data[key])
+  );
+  if (invalidKeys.length > 0) {
+    return {
+      ok: false,
+      error: `Invalid color value for: ${invalidKeys.join(', ')}. Use 6-digit hex colors (e.g. #567C8D).`,
+    };
+  }
+
+  // resolveTheme also validates the font choices against the curated list.
+  const theme = resolveTheme(data);
+
+  await prisma.websiteSettings.upsert({
+    where: { id: 'default' },
+    update: { themeSettingsJson: theme },
+    create: { id: 'default', themeSettingsJson: theme },
+  });
+
+  await logStaffActivity({
+    user: admin,
+    action: 'SETTINGS_UPDATED',
+    module: 'Administration',
+    targetId: 'default',
+    description: 'Updated storefront theme colors and fonts',
   });
 
   revalidatePath('/', 'layout');

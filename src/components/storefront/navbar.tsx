@@ -72,12 +72,12 @@ export function StorefrontNavbar({
   ];
 
   return (
-    <header className="storefront-header no-print sticky top-0 z-40 w-full border-b border-[#E8E0D9] bg-[#F5F1EE]/95 backdrop-blur-md">
+    <header className="storefront-header no-print sticky top-0 z-40 w-full border-b border-beige-shade bg-beige/95 backdrop-blur-md">
       {/* Announcement Bar — Soft Sky Blue & Warm Beige Luxury Accent */}
       {announcementActive && (
-        <div className="bg-[#C8D9E6]/65 border-b border-[#E8E0D9] px-4 py-2 text-center text-xs font-medium text-[#2F4156]">
+        <div className="bg-sky/65 border-b border-beige-shade px-4 py-2 text-center text-xs font-medium text-navy">
           <div className="mx-auto max-w-7xl flex items-center justify-center gap-2">
-            <Sparkles className="h-3.5 w-3.5 text-[#567C8D] shrink-0" />
+            <Sparkles className="h-3.5 w-3.5 text-teal shrink-0" />
             <span>{announcementText}</span>
           </div>
         </div>
@@ -90,7 +90,7 @@ export function StorefrontNavbar({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="shrink-0 lg:hidden rounded-lg p-1.5 sm:p-2 text-[#2F4156] hover:bg-[#E8E0D9]/50"
+            className="shrink-0 lg:hidden rounded-lg p-1.5 sm:p-2 text-navy hover:bg-beige-shade/50"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -98,10 +98,10 @@ export function StorefrontNavbar({
 
           {/* Brand Logo */}
           <Link href="/" className="flex min-w-0 flex-col">
-            <span className="truncate font-serif text-xl sm:text-2xl lg:text-3xl font-semibold tracking-[0.18em] text-[#2F4156]">
+            <span className="truncate font-serif text-xl sm:text-2xl lg:text-3xl font-semibold tracking-[0.18em] text-navy">
               {storeName}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#567C8D]">
+            <span className="text-[10px] uppercase tracking-[0.28em] text-teal">
               Atelier &amp; Living
             </span>
           </Link>
@@ -116,12 +116,12 @@ export function StorefrontNavbar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Belgian linen, calfskin tote, stoneware, SKU..."
-              className="w-full rounded-full border border-[#E8E0D9] bg-white pl-4 pr-10 py-2 text-sm text-[#1F2933] placeholder:text-[#8A949E] focus:outline-none focus:border-[#567C8D] focus:ring-1 focus:ring-[#567C8D]"
+              className="w-full rounded-full border border-beige-shade bg-white pl-4 pr-10 py-2 text-sm text-foreground placeholder:text-[#8A949E] focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
             />
             <button
               type="submit"
               aria-label="Search products"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#567C8D] p-1.5 text-white hover:bg-[#486878] transition-colors"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-teal p-1.5 text-white hover:bg-teal-hover transition-colors"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -132,7 +132,7 @@ export function StorefrontNavbar({
             {user?.isStaff && (
               <Link
                 href="/admin"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#567C8D] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#486878] transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-teal px-3.5 py-1.5 text-xs font-medium text-white hover:bg-teal-hover transition-colors"
               >
                 <LayoutDashboard className="h-3.5 w-3.5" />
                 <span>Admin Console</span>
@@ -141,12 +141,12 @@ export function StorefrontNavbar({
 
             <Link
               href="/wishlist"
-              className="relative hidden sm:inline-flex items-center justify-center rounded-full p-2 sm:p-2.5 text-[#2F4156] hover:bg-white transition-colors border border-transparent hover:border-[#E8E0D9]"
+              className="relative hidden sm:inline-flex items-center justify-center rounded-full p-2 sm:p-2.5 text-navy hover:bg-white transition-colors border border-transparent hover:border-beige-shade"
               title="Wishlist"
             >
               <Heart className="h-5 w-5" />
               {wishlistIds.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C8D9E6] px-1 text-[10px] font-bold text-[#2F4156]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-sky px-1 text-[10px] font-bold text-navy">
                   {wishlistIds.length}
                 </span>
               )}
@@ -154,12 +154,12 @@ export function StorefrontNavbar({
 
             <Link
               href="/cart"
-              className="relative rounded-full p-2 sm:p-2.5 text-[#2F4156] hover:bg-white transition-colors border border-transparent hover:border-[#E8E0D9]"
-              title="Shopping Bag"
+              className="relative rounded-full p-2 sm:p-2.5 text-navy hover:bg-white transition-colors border border-transparent hover:border-beige-shade"
+              title="Cart"
             >
               <ShoppingBag className="h-5 w-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#567C8D] px-1 text-[10px] font-bold text-white">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 text-[10px] font-bold text-white">
                   {itemCount}
                 </span>
               )}
@@ -169,9 +169,9 @@ export function StorefrontNavbar({
               <div className="flex items-center gap-1.5">
                 <Link
                   href="/account"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E8E0D9] bg-white px-3 py-1.5 text-xs font-medium text-[#2F4156] hover:border-[#567C8D]"
+                  className="inline-flex items-center gap-2 rounded-full border border-beige-shade bg-white px-3 py-1.5 text-xs font-medium text-navy hover:border-teal"
                 >
-                  <User className="h-3.5 w-3.5 text-[#567C8D]" />
+                  <User className="h-3.5 w-3.5 text-teal" />
                   <span className="hidden sm:inline max-w-[110px] truncate">{user.name}</span>
                 </Link>
                 <button
@@ -179,7 +179,7 @@ export function StorefrontNavbar({
                   onClick={handleLogout}
                   disabled={signingOut}
                   title="Sign Out"
-                  className="hidden sm:inline-flex rounded-full p-2 text-[#52606D] hover:text-rose-600 hover:bg-white transition-colors disabled:opacity-60"
+                  className="hidden sm:inline-flex rounded-full p-2 text-ink-soft hover:text-rose-600 hover:bg-white transition-colors disabled:opacity-60"
                 >
                   {signingOut ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -191,9 +191,9 @@ export function StorefrontNavbar({
             ) : (
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E0D9] bg-white px-3.5 py-2 text-xs font-medium text-[#2F4156] hover:border-[#567C8D] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-beige-shade bg-white px-3.5 py-2 text-xs font-medium text-navy hover:border-teal transition-colors"
               >
-                <User className="h-3.5 w-3.5 text-[#567C8D]" />
+                <User className="h-3.5 w-3.5 text-teal" />
                 <span className="hidden sm:inline">Sign In</span>
               </Link>
             )}
@@ -201,7 +201,7 @@ export function StorefrontNavbar({
         </div>
 
         {/* Desktop Secondary Navigation Bar */}
-        <nav className="hidden lg:flex items-center justify-between border-t border-[#E8E0D9]/80 py-2.5 text-xs font-medium">
+        <nav className="hidden lg:flex items-center justify-between border-t border-beige-shade/80 py-2.5 text-xs font-medium">
           <div className="flex items-center gap-7">
             {navLinks.map((item) => {
               const active = pathname === item.href;
@@ -211,8 +211,8 @@ export function StorefrontNavbar({
                   href={item.href}
                   className={`transition-colors py-1 ${
                     active
-                      ? 'text-[#567C8D] font-semibold border-b-2 border-[#567C8D]'
-                      : 'text-[#2F4156] hover:text-[#567C8D]'
+                      ? 'text-teal font-semibold border-b-2 border-teal'
+                      : 'text-navy hover:text-teal'
                   }`}
                 >
                   {item.label}
@@ -220,13 +220,13 @@ export function StorefrontNavbar({
               );
             })}
           </div>
-          <div className="flex items-center gap-5 text-[#52606D]">
+          <div className="flex items-center gap-5 text-ink-soft">
             <span className="inline-flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5 text-[#567C8D]" />
+              <Truck className="h-3.5 w-3.5 text-teal" />
               <span>Nationwide Concierge Delivery</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#567C8D]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-teal" />
               <span>Authentic Atelier Guarantee</span>
             </span>
           </div>
@@ -235,18 +235,18 @@ export function StorefrontNavbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E8E0D9] bg-white px-4 py-5 space-y-4">
+        <div className="lg:hidden border-t border-beige-shade bg-white px-4 py-5 space-y-4">
           <form onSubmit={handleSearch} className="relative">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products, categories, SKU..."
-              className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] pl-3.5 pr-10 py-2 text-sm"
+              className="w-full rounded-lg border border-beige-shade bg-beige pl-3.5 pr-10 py-2 text-sm"
             />
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#567C8D]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-teal"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -257,7 +257,7 @@ export function StorefrontNavbar({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-[#2F4156] hover:bg-[#F5F1EE]"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-beige"
               >
                 {item.label}
               </Link>
@@ -266,7 +266,7 @@ export function StorefrontNavbar({
               <Link
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg bg-[#567C8D] px-3 py-2 text-sm font-medium text-white"
+                className="rounded-lg bg-teal px-3 py-2 text-sm font-medium text-white"
               >
                 Admin Management Console
               </Link>
@@ -274,7 +274,7 @@ export function StorefrontNavbar({
             <Link
               href="/wishlist"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[#2F4156] hover:bg-[#F5F1EE]"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-beige"
             >
               Wishlist
             </Link>
@@ -283,7 +283,7 @@ export function StorefrontNavbar({
                 type="button"
                 onClick={handleLogout}
                 disabled={signingOut}
-                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-[#2F4156] hover:bg-[#F5F1EE] disabled:opacity-60"
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-navy hover:bg-beige disabled:opacity-60"
               >
                 {signingOut ? 'Signing Out...' : 'Sign Out'}
               </button>

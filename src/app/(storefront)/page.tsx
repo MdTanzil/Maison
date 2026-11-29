@@ -78,60 +78,60 @@ export default async function HomePage() {
   return (
     <div className="space-y-16 pb-16">
       {/* Hero Banner — Beige-Led Luxury */}
-      <section className="relative overflow-hidden border-b border-[#E8E0D9] bg-[#F5F1EE]">
+      <section className="relative overflow-hidden border-b border-beige-shade bg-beige">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#C8D9E6]/80 px-3.5 py-1.5 text-xs font-semibold text-[#2F4156]">
-                <Sparkles className="h-3.5 w-3.5 text-[#567C8D]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-sky/80 px-3.5 py-1.5 text-xs font-semibold text-navy">
+                <Sparkles className="h-3.5 w-3.5 text-teal" />
                 <span>AUTUMN / WINTER ATELIER ARCHIVE</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#2F4156] leading-[1.12]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-navy leading-[1.12]">
                 Quiet Luxury, Crafted for Enduring Living.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#52606D] max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg text-ink-soft max-w-xl leading-relaxed">
                 Explore unstructured Belgian flax tailoring, full-grain vegetable-tanned leather goods, and tactile ceramic sanctuary pieces in our signature warm palette.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#567C8D] px-7 py-3.5 text-sm font-medium text-white hover:bg-[#486878] transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal px-7 py-3.5 text-sm font-medium text-white hover:bg-teal-hover transition-all shadow-sm"
                 >
                   <span>Explore the Collection</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/shop?category=apparel-tailoring"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E8E0D9] bg-white px-6 py-3.5 text-sm font-medium text-[#2F4156] hover:border-[#567C8D] transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl border border-beige-shade bg-white px-6 py-3.5 text-sm font-medium text-navy hover:border-teal transition-all"
                 >
                   <span>Belgian Linen Edit</span>
                 </Link>
               </div>
 
               {/* Trust Highlights */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 pt-6 border-t border-[#E8E0D9]">
-                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-[#E8E0D9]">
-                  <p className="text-lg font-bold text-[#2F4156]">100%</p>
-                  <p className="text-xs text-[#52606D]">Certified Natural Fibers</p>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 pt-6 border-t border-beige-shade">
+                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-beige-shade">
+                  <p className="text-lg font-bold text-navy">100%</p>
+                  <p className="text-xs text-ink-soft">Certified Natural Fibers</p>
                 </div>
-                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-[#E8E0D9]">
-                  <p className="text-lg font-bold text-[#2F4156]">24–48h</p>
-                  <p className="text-xs text-[#52606D]">Concierge Dispatch</p>
+                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-beige-shade">
+                  <p className="text-lg font-bold text-navy">24–48h</p>
+                  <p className="text-xs text-ink-soft">Concierge Dispatch</p>
                 </div>
-                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-[#E8E0D9]">
-                  <p className="text-lg font-bold text-[#2F4156]">4.9 ★</p>
-                  <p className="text-xs text-[#52606D]">Verified Patron Rating</p>
+                <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-beige-shade">
+                  <p className="text-lg font-bold text-navy">4.9 ★</p>
+                  <p className="text-xs text-ink-soft">Verified Patron Rating</p>
                 </div>
               </div>
             </div>
 
             {/* Hero Editorial Visual Card */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl border border-[#E8E0D9] bg-white p-3 shadow-luxury-md">
-                <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#F5F1EE]">
+              <div className="relative rounded-2xl border border-beige-shade bg-white p-3 shadow-luxury-md">
+                <div className="aspect-[4/5] overflow-hidden rounded-xl bg-beige">
                   <img
                     src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=85"
                     alt="Maison Beige Editorial Look"
@@ -140,16 +140,16 @@ export default async function HomePage() {
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3 px-2 py-1">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#567C8D]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-teal">
                       Featured Look 01
                     </p>
-                    <p className="text-sm font-semibold text-[#2F4156]">
+                    <p className="text-sm font-semibold text-navy">
                       The Siena Linen Blazer &amp; Palazzo Tote
                     </p>
                   </div>
                   <Link
                     href="/product/siena-unstructured-belgian-linen-blazer"
-                    className="shrink-0 rounded-lg bg-[#F5F1EE] px-3 py-1.5 text-xs font-medium text-[#2F4156] hover:bg-[#C8D9E6] transition-colors"
+                    className="shrink-0 rounded-lg bg-beige px-3 py-1.5 text-xs font-medium text-navy hover:bg-sky transition-colors"
                   >
                     View Piece
                   </Link>
@@ -164,16 +164,16 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
               Curated Departments
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1">
               Shop by Category
             </h2>
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#567C8D] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline"
           >
             <span>Browse Full Catalog</span>
             <ArrowRight className="h-4 w-4" />
@@ -185,9 +185,9 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-[#E8E0D9] bg-white shadow-luxury hover:shadow-luxury-md transition-all"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-beige-shade bg-white shadow-luxury hover:shadow-luxury-md transition-all"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#F5F1EE]">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-beige">
                 <img
                   src={
                     cat.imageUrl ||
@@ -199,14 +199,14 @@ export default async function HomePage() {
               </div>
               <div className="p-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-semibold text-[#2F4156] group-hover:text-[#567C8D] transition-colors">
+                  <h3 className="text-base font-semibold text-navy group-hover:text-teal transition-colors">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-[#52606D] line-clamp-1 mt-0.5">
+                  <p className="text-xs text-ink-soft line-clamp-1 mt-0.5">
                     {cat.description}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#F5F1EE] p-2 text-[#567C8D] group-hover:bg-[#567C8D] group-hover:text-white transition-colors">
+                <span className="rounded-full bg-beige p-2 text-teal group-hover:bg-teal group-hover:text-white transition-colors">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
@@ -219,16 +219,16 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
               Signature Selection
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1">
               Featured Atelier Pieces
             </h2>
           </div>
           <Link
             href="/shop?featured=true"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#567C8D] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline"
           >
             <span>View All Featured</span>
             <ArrowRight className="h-4 w-4" />
@@ -246,17 +246,17 @@ export default async function HomePage() {
 
       {/* Promotional Offers & Active Coupons Strip */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E8E0D9] bg-white p-6 sm:p-10 shadow-luxury">
+        <div className="rounded-2xl border border-beige-shade bg-white p-6 sm:p-10 shadow-luxury">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8D9E6] px-3 py-1 text-xs font-semibold text-[#2F4156]">
-                <Tag className="h-3.5 w-3.5 text-[#567C8D]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky px-3 py-1 text-xs font-semibold text-navy">
+                <Tag className="h-3.5 w-3.5 text-teal" />
                 <span>Seasonal Privilege Privileges</span>
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
                 Active Atelier Privileges &amp; Voucher Codes
               </h2>
-              <p className="text-sm text-[#52606D]">
+              <p className="text-sm text-ink-soft">
                 Apply these verified promotional codes directly in your shopping bag or checkout for instant privilege savings.
               </p>
             </div>
@@ -265,26 +265,26 @@ export default async function HomePage() {
               {coupons.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] p-4 flex flex-col justify-between"
+                  className="rounded-xl border border-beige-shade bg-beige p-4 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-white border border-[#E8E0D9] px-2.5 py-1 font-mono text-xs font-bold text-[#567C8D]">
+                      <span className="rounded-md bg-white border border-beige-shade px-2.5 py-1 font-mono text-xs font-bold text-teal">
                         {c.code}
                       </span>
-                      <span className="text-xs font-semibold text-[#2F4156]">
+                      <span className="text-xs font-semibold text-navy">
                         {c.discountType === 'PERCENTAGE'
                           ? `${Number(c.discountValue)}% OFF`
                           : `৳${Number(c.discountValue)} OFF`}
                       </span>
                     </div>
-                    <p className="text-xs text-[#52606D] mt-2.5 leading-relaxed">
+                    <p className="text-xs text-ink-soft mt-2.5 leading-relaxed">
                       {c.description || `Valid on orders above ৳${Number(c.minOrderAmount)}`}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2 border-t border-[#E8E0D9] flex items-center justify-between text-[11px] text-[#52606D]">
+                  <div className="mt-3 pt-2 border-t border-beige-shade flex items-center justify-between text-[11px] text-ink-soft">
                     <span>Min: ৳{Number(c.minOrderAmount).toLocaleString()}</span>
-                    <Link href="/shop" className="font-medium text-[#567C8D] hover:underline">
+                    <Link href="/shop" className="font-medium text-teal hover:underline">
                       Shop Now →
                     </Link>
                   </div>
@@ -300,16 +300,16 @@ export default async function HomePage() {
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
                 Most Coveted
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1">
                 Best-Selling Creations
               </h2>
             </div>
             <Link
               href="/shop?sort=popular"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#567C8D] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline"
             >
               <span>Explore Best Sellers</span>
               <ArrowRight className="h-4 w-4" />
@@ -326,16 +326,16 @@ export default async function HomePage() {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
                   Just Landed
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-1">
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1">
                   New Arrivals
                 </h2>
               </div>
               <Link
                 href="/shop?sort=newest"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#567C8D] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline"
               >
                 <span>View All New Arrivals</span>
                 <ArrowRight className="h-4 w-4" />
@@ -353,10 +353,10 @@ export default async function HomePage() {
       {/* Customer Reviews Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
             Client Testimonials
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-1">
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-1">
             Reflections from Our Patrons
           </h2>
         </div>
@@ -365,23 +365,23 @@ export default async function HomePage() {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="rounded-xl border border-[#E8E0D9] bg-white p-5 shadow-luxury flex flex-col justify-between"
+              className="rounded-xl border border-beige-shade bg-white p-5 shadow-luxury flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-1 text-[#567C8D] mb-2">
+                <div className="flex items-center gap-1 text-teal mb-2">
                   {Array.from({ length: rev.rating }).map((_, idx) => (
                     <Star key={idx} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <p className="text-sm font-semibold text-[#2F4156]">
+                <p className="text-sm font-semibold text-navy">
                   {rev.title || 'Exceptional Quality'}
                 </p>
-                <p className="text-xs text-[#52606D] mt-2 leading-relaxed">
+                <p className="text-xs text-ink-soft mt-2 leading-relaxed">
                   &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#E8E0D9] flex items-center justify-between text-xs">
-                <span className="font-medium text-[#2F4156]">{rev.customerName}</span>
+              <div className="mt-4 pt-3 border-t border-beige-shade flex items-center justify-between text-xs">
+                <span className="font-medium text-navy">{rev.customerName}</span>
                 <span className="inline-flex items-center gap-1 text-emerald-700 text-[11px]">
                   <CheckCircle2 className="h-3 w-3" />
                   Verified

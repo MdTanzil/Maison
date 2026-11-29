@@ -128,7 +128,7 @@ export function StoreProvider({
       }
       return [...prev, item];
     });
-    showToast('Added to Shopping Bag', `${item.title} (${item.quantity}x)`, 'success');
+    showToast('Added to Cart', `${item.title} (${item.quantity}x)`, 'success');
   };
 
   const removeFromCart = (productId: string, variantId?: string | null) => {
@@ -137,7 +137,7 @@ export function StoreProvider({
         (x) => !(x.productId === productId && (x.variantId || null) === (variantId || null))
       )
     );
-    showToast('Removed from Bag', 'Item removed from your shopping bag.', 'info');
+    showToast('Removed from Cart', 'Item removed from your cart.', 'info');
   };
 
   const updateQuantity = (
@@ -214,19 +214,19 @@ export function StoreProvider({
             className={`pointer-events-auto rounded-xl border p-4 shadow-luxury-md transition-all duration-300 bg-white ${
               t.type === 'error'
                 ? 'border-rose-300 text-rose-900'
-                : 'border-[#E8E0D9] text-[#2F4156]'
+                : 'border-beige-shade text-navy'
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#2F4156]">{t.title}</p>
+                <p className="text-sm font-semibold text-navy">{t.title}</p>
                 {t.description && (
-                  <p className="text-xs text-[#52606D] mt-0.5">{t.description}</p>
+                  <p className="text-xs text-ink-soft mt-0.5">{t.description}</p>
                 )}
               </div>
               <span
                 className={`h-2 w-2 rounded-full mt-1.5 shrink-0 ${
-                  t.type === 'error' ? 'bg-rose-500' : 'bg-[#567C8D]'
+                  t.type === 'error' ? 'bg-rose-500' : 'bg-teal'
                 }`}
               />
             </div>

@@ -740,6 +740,83 @@ export async function updateOrderStatusAction(params: {
   return { ok: true };
 }
 
+// Customer self-service cancel: a signed-in customer may cancel their OWN
+// order while it is still cancellable (PENDING → READY_FOR_SHIPMENT).
+// Staff cancellations still go through updateOrderStatusAction.
+export async function cancelOwnOrderAction(orderId: string) {
+  await ensureDatabaseReady();
+  const user = await requireAuth();
+
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  if (!order) {
+    return { ok: false, error: 'Order not found.' };
+  }
+
+  const isOwner =
+    order.customerId === user.id ||
+    (order.customerEmail !== null && order.customerEmail === user.email);
+  if (!isOwner) {
+    return { ok: false, error: 'You can only cancel your own orders.' };
+  }
+
+  const cancellable: OrderStatus[] = [
+    'PENDING',
+    'CONFIRMED',
+    'PROCESSING',
+    'READY_FOR_SHIPMENT',
+  ];
+  if (!cancellable.includes(order.status)) {
+    return {
+      ok: false,
+      error: `This order can no longer be cancelled (status: ${order.status}).`,
+    };
+  }
+
+  try {
+    await applyOrderStockTransition({
+      orderId: order.id,
+      targetStatus: 'CANCELLED',
+      performedById: user.id,
+    });
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Stock update failed.',
+    };
+  }
+
+  const now = new Date();
+  await prisma.order.update({
+    where: { id: order.id },
+    data: { status: 'CANCELLED', cancelledAt: now },
+  });
+
+  await prisma.orderStatusHistory.create({
+    data: {
+      orderId: order.id,
+      status: 'CANCELLED',
+      previousStatus: order.status,
+      note: `Cancelled by customer ${user.name}`,
+      changedById: user.id,
+      changedByName: user.name,
+    },
+  });
+
+  await logStaffActivity({
+    user,
+    action: 'ORDER_STATUS_CANCELLED',
+    module: 'Orders',
+    targetId: order.orderNumber,
+    description: `Order ${order.orderNumber} cancelled by customer ${user.name}`,
+  });
+
+  revalidatePath('/account');
+  revalidatePath(`/account/orders/${order.id}`);
+  revalidatePath('/admin/orders');
+  revalidatePath(`/admin/orders/${order.id}`);
+  return { ok: true };
+}
+
 export async function bulkUpdateOrderStatusAction(params: {
   orderIds: string[];
   status: OrderStatus;

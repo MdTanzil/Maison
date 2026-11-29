@@ -40,7 +40,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#F5F1EE] text-[#1F2933] antialiased">
+      <body className="min-h-screen bg-beige text-foreground antialiased">
         <StoreProvider initialWishlistIds={initialWishlistIds}>
           {children}
         </StoreProvider>
