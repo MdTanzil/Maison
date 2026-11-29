@@ -25,20 +25,20 @@ export function NewsletterForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E8E0D9] bg-white p-8 sm:p-12 shadow-luxury text-center max-w-4xl mx-auto">
-      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#567C8D]">
+    <div className="rounded-2xl border border-beige-shade bg-white p-8 sm:p-12 shadow-luxury text-center max-w-4xl mx-auto">
+      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-teal">
         The Private Journal
       </span>
-      <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156] mt-2">
+      <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mt-2">
         Receive Invitations to Private Archive Releases
       </h2>
-      <p className="text-sm text-[#52606D] max-w-lg mx-auto mt-2">
+      <p className="text-sm text-ink-soft max-w-lg mx-auto mt-2">
         Join our list for early access to seasonal linen capsules, stoneware editions, and complimentary concierge privileges.
       </p>
 
       {subscribed ? (
-        <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F5F1EE] border border-[#E8E0D9] px-5 py-3 text-sm font-medium text-[#2F4156]">
-          <CheckCircle2 className="h-4 w-4 text-[#567C8D]" />
+        <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-beige border border-beige-shade px-5 py-3 text-sm font-medium text-navy">
+          <CheckCircle2 className="h-4 w-4 text-teal" />
           <span>Thank you for joining the Maison Beige Private Journal.</span>
         </div>
       ) : (
@@ -54,12 +54,12 @@ export function NewsletterForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="w-full rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] pl-10 pr-4 py-2.5 text-sm text-[#1F2933] focus:outline-none focus:border-[#567C8D] focus:bg-white"
+              className="w-full rounded-xl border border-beige-shade bg-beige pl-10 pr-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-teal focus:bg-white"
             />
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto rounded-xl bg-[#567C8D] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#486878] transition-colors shrink-0"
+            className="w-full sm:w-auto rounded-xl bg-teal px-6 py-2.5 text-sm font-medium text-white hover:bg-teal-hover transition-colors shrink-0"
           >
             Subscribe
           </button>

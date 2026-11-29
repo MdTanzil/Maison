@@ -638,6 +638,7 @@ CREATE TABLE "WebsiteSettings" (
     "paymentSettingsJson" JSONB,
     "courierSettingsJson" JSONB,
     "emailSettingsJson" JSONB,
+    "themeSettingsJson" JSONB,
     "seoTitle" TEXT NOT NULL DEFAULT 'MAISON BEIGE | Luxury Fashion, Home & Lifestyle Store',
     "seoDescription" TEXT NOT NULL DEFAULT 'Curated beige-led luxury essentials, artisanal apparel, fine leather goods, and modern living pieces.',
     "updatedAt" TIMESTAMP(3) NOT NULL,

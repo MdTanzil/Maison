@@ -41,16 +41,16 @@ export default async function WishlistPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#567C8D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">
             Personal Archive
           </span>
-          <h1 className="font-serif text-3xl font-semibold text-[#2F4156] mt-1">
+          <h1 className="font-serif text-3xl font-semibold text-navy mt-1">
             Saved Wishlist
           </h1>
         </div>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#567C8D] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline"
         >
           <span>Explore More Pieces</span>
           <ArrowRight className="h-4 w-4" />

@@ -55,11 +55,11 @@ export function ConfirmDialog({
         className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
         onClick={loading ? undefined : onCancel}
       />
-      <div className="relative w-full max-w-sm rounded-2xl border border-[#E8E0D9] bg-white p-6 shadow-luxury-md">
+      <div className="relative w-full max-w-sm rounded-2xl border border-beige-shade bg-white p-6 shadow-luxury-md">
         <div className="flex items-start gap-3">
           <span
             className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-              destructive ? 'bg-rose-50 text-rose-600' : 'bg-[#C8D9E6]/60 text-[#567C8D]'
+              destructive ? 'bg-rose-50 text-rose-600' : 'bg-sky/60 text-teal'
             }`}
           >
             {destructive ? (
@@ -69,8 +69,8 @@ export function ConfirmDialog({
             )}
           </span>
           <div className="min-w-0">
-            <h3 className="font-serif text-lg font-semibold text-[#2F4156]">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#52606D]">{message}</p>
+            <h3 className="font-serif text-lg font-semibold text-navy">{title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{message}</p>
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-end gap-2">

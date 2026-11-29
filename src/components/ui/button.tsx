@@ -3,17 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.99]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.99]',
   {
     variants: {
       variant: {
-        default: 'bg-[#567C8D] text-white hover:bg-[#486878] shadow-sm',
-        secondary: 'bg-[#C8D9E6] text-[#2F4156] hover:bg-[#b5cadb]',
+        default: 'bg-teal text-white hover:bg-teal-hover shadow-sm',
+        secondary: 'bg-sky text-navy hover:bg-[#b5cadb]',
         outline:
-          'border border-[#E8E0D9] bg-white text-[#2F4156] hover:bg-[#F5F1EE] hover:border-[#567C8D]',
-        ghost: 'text-[#2F4156] hover:bg-[#E8E0D9]/60',
+          'border border-beige-shade bg-white text-navy hover:bg-beige hover:border-teal',
+        ghost: 'text-navy hover:bg-beige-shade/60',
         destructive: 'bg-red-600 text-white hover:bg-red-700',
-        link: 'text-[#567C8D] underline-offset-4 hover:underline p-0 h-auto',
+        link: 'text-teal underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         default: 'h-10 px-4 py-2',

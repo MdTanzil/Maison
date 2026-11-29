@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser, hasPermission } from '@/lib/auth/session';
 import { SettingsAdminClient } from '@/components/admin/settings-admin-client';
 import { CredentialsAdminClient } from '@/components/admin/credentials-admin-client';
+import { ThemeAdminClient } from '@/components/admin/theme-admin-client';
+import { resolveTheme } from '@/lib/theme';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,13 +15,57 @@ export default async function AdminSettingsPage() {
   if (!sessionUser || !hasPermission(sessionUser, 'settings.manage')) {
     redirect('/admin');
   }
+  // Explicit select (no themeSettingsJson): a local DB created before that
+  // column existed would otherwise break this query.
   const settings = await prisma.websiteSettings.findUnique({
     where: { id: 'default' },
+    select: {
+      storeName: true,
+      tagline: true,
+      contactEmail: true,
+      contactPhone: true,
+      secondaryPhone: true,
+      address: true,
+      city: true,
+      currencySymbol: true,
+      taxRate: true,
+      insideCityShipping: true,
+      subAreaShipping: true,
+      outsideCityShipping: true,
+      freeShippingThreshold: true,
+      allowGuestCheckout: true,
+      autoDeductStockOnConfirm: true,
+      announcementText: true,
+      announcementActive: true,
+      invoiceHeaderNote: true,
+      invoiceFooterNote: true,
+      invoiceTerms: true,
+      termsAndConditions: true,
+      privacyPolicy: true,
+      seoTitle: true,
+      seoDescription: true,
+      paymentSettingsJson: true,
+      emailSettingsJson: true,
+    },
   });
   const canManageCredentials = hasPermission(sessionUser, 'settings.manage');
   const paymentJson = (settings?.paymentSettingsJson ?? {}) as Record<string, any>;
   const creds = (paymentJson.credentials ?? {}) as Record<string, any>;
   const emailJson = (settings?.emailSettingsJson ?? {}) as Record<string, any>;
+
+  // Theme is fetched separately so a missing themeSettingsJson column on an
+  // older local DB falls back to the default theme instead of failing.
+  let themeJson: unknown = null;
+  try {
+    const themeRow = await prisma.websiteSettings.findUnique({
+      where: { id: 'default' },
+      select: { themeSettingsJson: true },
+    });
+    themeJson = themeRow?.themeSettingsJson ?? null;
+  } catch {
+    themeJson = null;
+  }
+  const theme = resolveTheme(themeJson);
 
   return (
     <div className="space-y-6">
@@ -53,6 +99,7 @@ export default async function AdminSettingsPage() {
         seoDescription: settings?.seoDescription || '',
       }}
       />
+      <ThemeAdminClient initialTheme={theme} />
       {canManageCredentials && (
         <CredentialsAdminClient
           initialCredentials={{

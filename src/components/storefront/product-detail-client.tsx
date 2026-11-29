@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import {
   Heart,
   ShoppingBag,
-  Zap,
   Star,
   CheckCircle2,
   Truck,
@@ -115,7 +114,7 @@ export function ProductDetailClient({
       quantity,
       maxStock: currentStock,
     });
-    // Brief visible feedback for the instant local add-to-bag action.
+    // Brief visible feedback for the instant local add-to-cart action.
     setAdding(true);
     setTimeout(() => setAdding(false), 600);
   };
@@ -162,7 +161,7 @@ export function ProductDetailClient({
         <div className="lg:col-span-6 space-y-4">
           <div
             onClick={() => setZoomed(!zoomed)}
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E8E0D9] bg-white cursor-zoom-in shadow-luxury"
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-beige-shade bg-white cursor-zoom-in shadow-luxury"
           >
             <img
               src={selectedImage}
@@ -171,7 +170,7 @@ export function ProductDetailClient({
                 zoomed ? 'scale-125 cursor-zoom-out' : 'scale-100'
               }`}
             />
-            <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#2F4156] border border-[#E8E0D9]">
+            <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-navy border border-beige-shade">
               {zoomed ? 'Click to Reset Zoom' : 'Click Image to Zoom'}
             </span>
           </div>
@@ -185,8 +184,8 @@ export function ProductDetailClient({
                   onClick={() => setSelectedImage(img)}
                   className={`relative h-20 w-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                     selectedImage === img
-                      ? 'border-[#567C8D] shadow-sm'
-                      : 'border-[#E8E0D9] opacity-75 hover:opacity-100'
+                      ? 'border-teal shadow-sm'
+                      : 'border-beige-shade opacity-75 hover:opacity-100'
                   }`}
                 >
                   <img src={img} alt="" className="h-full w-full object-cover" />
@@ -198,31 +197,31 @@ export function ProductDetailClient({
 
         {/* Product Details Panel */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="rounded-2xl border border-[#E8E0D9] bg-white p-6 sm:p-8 shadow-luxury space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#52606D]">
-              <span className="uppercase tracking-wider font-semibold text-[#567C8D]">
+          <div className="rounded-2xl border border-beige-shade bg-white p-6 sm:p-8 shadow-luxury space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
+              <span className="uppercase tracking-wider font-semibold text-teal">
                 {product.brandName || 'Maison Beige Atelier'} • {product.categoryName}
               </span>
               <span>SKU: {selectedVariant?.sku || product.sku}</span>
             </div>
 
             <div>
-              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2F4156]">
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
                 {product.title}
               </h1>
               {product.shortDescription && (
-                <p className="text-sm text-[#52606D] mt-2 leading-relaxed">
+                <p className="text-sm text-ink-soft mt-2 leading-relaxed">
                   {product.shortDescription}
                 </p>
               )}
             </div>
 
             {/* Rating & Stock Badge */}
-            <div className="flex flex-wrap items-center gap-4 pb-4 border-b border-[#E8E0D9]">
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2F4156]">
-                <Star className="h-4 w-4 fill-[#567C8D] text-[#567C8D]" />
+            <div className="flex flex-wrap items-center gap-4 pb-4 border-b border-beige-shade">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-navy">
+                <Star className="h-4 w-4 fill-teal text-teal" />
                 <span className="font-bold">{product.ratingAverage.toFixed(1)}</span>
-                <span className="text-[#52606D]">({product.reviews.length} Reviews)</span>
+                <span className="text-ink-soft">({product.reviews.length} Reviews)</span>
               </div>
 
               {currentStock > 0 ? (
@@ -239,7 +238,7 @@ export function ProductDetailClient({
 
             {/* Price Display */}
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl font-bold text-[#2F4156]">
+              <span className="text-3xl font-bold text-navy">
                 {formatCurrency(effectivePrice)}
               </span>
               {effectivePrice < regularPrice && (
@@ -247,7 +246,7 @@ export function ProductDetailClient({
                   <span className="text-base text-[#8A949E] line-through">
                     {formatCurrency(regularPrice)}
                   </span>
-                  <span className="rounded-full bg-[#C8D9E6] px-2.5 py-0.5 text-xs font-semibold text-[#2F4156]">
+                  <span className="rounded-full bg-sky px-2.5 py-0.5 text-xs font-semibold text-navy">
                     Save {formatCurrency(regularPrice - effectivePrice)}
                   </span>
                 </>
@@ -257,7 +256,7 @@ export function ProductDetailClient({
             {/* Variant Selection */}
             {product.variants.length > 0 && (
               <div className="space-y-2.5">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#2F4156]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-navy">
                   Select Variant / Size &amp; Shade
                 </label>
                 <div className="flex flex-wrap gap-2.5">
@@ -273,8 +272,8 @@ export function ProductDetailClient({
                         }}
                         className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                           isSelected
-                            ? 'border-[#567C8D] bg-[#567C8D] text-white shadow-sm'
-                            : 'border-[#E8E0D9] bg-[#F5F1EE] text-[#2F4156] hover:border-[#567C8D]'
+                            ? 'border-teal bg-teal text-white shadow-sm'
+                            : 'border-beige-shade bg-beige text-navy hover:border-teal'
                         }`}
                       >
                         {v.colorHex && (
@@ -294,24 +293,24 @@ export function ProductDetailClient({
             {/* Quantity & CTA Buttons */}
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2F4156]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-navy">
                   Quantity
                 </span>
-                <div className="inline-flex items-center rounded-xl border border-[#E8E0D9] bg-[#F5F1EE]">
+                <div className="inline-flex items-center rounded-xl border border-beige-shade bg-beige">
                   <button
                     type="button"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="p-2.5 text-[#2F4156] hover:text-[#567C8D]"
+                    className="p-2.5 text-navy hover:text-teal"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="px-4 text-sm font-semibold text-[#2F4156]">
+                  <span className="px-4 text-sm font-semibold text-navy">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity(Math.min(Math.max(1, currentStock), quantity + 1))}
-                    className="p-2.5 text-[#2F4156] hover:text-[#567C8D]"
+                    className="p-2.5 text-navy hover:text-teal"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -323,27 +322,25 @@ export function ProductDetailClient({
                   type="button"
                   disabled={currentStock <= 0 || adding}
                   onClick={handleAdd}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#567C8D] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#486878] disabled:opacity-50 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-hover disabled:opacity-50 transition-colors"
                 >
                   {adding ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <ShoppingBag className="h-4 w-4" />
                   )}
-                  <span>{adding ? 'Adding...' : 'Add to Shopping Bag'}</span>
+                  <span>{adding ? 'Adding...' : 'Add to Cart'}</span>
                 </button>
                 <button
                   type="button"
                   disabled={currentStock <= 0 || buying}
                   onClick={handleBuyNow}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#567C8D] bg-[#C8D9E6]/60 px-6 py-3.5 text-sm font-semibold text-[#2F4156] hover:bg-[#C8D9E6] disabled:opacity-50 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-teal bg-sky/60 px-6 py-3.5 text-sm font-semibold text-navy hover:bg-sky disabled:opacity-50 transition-colors"
                 >
-                  {buying ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-[#567C8D]" />
-                  ) : (
-                    <Zap className="h-4 w-4 text-[#567C8D]" />
+                  {buying && (
+                    <Loader2 className="h-4 w-4 animate-spin text-teal" />
                   )}
-                  <span>{buying ? 'Going to Checkout...' : 'Buy It Now'}</span>
+                  <span>{buying ? 'Going to Checkout...' : 'Buy Now'}</span>
                 </button>
                 <button
                   type="button"
@@ -352,8 +349,8 @@ export function ProductDetailClient({
                   aria-label="Save to Wishlist"
                   className={`inline-flex items-center justify-center rounded-xl border px-4 py-3.5 transition-colors ${
                     wished
-                      ? 'border-[#567C8D] bg-[#567C8D] text-white'
-                      : 'border-[#E8E0D9] bg-[#F5F1EE] text-[#2F4156] hover:border-[#567C8D]'
+                      ? 'border-teal bg-teal text-white'
+                      : 'border-beige-shade bg-beige text-navy hover:border-teal'
                   }`}
                 >
                   {wishing ? (
@@ -366,29 +363,29 @@ export function ProductDetailClient({
             </div>
 
             {/* Description & Specifications */}
-            <div className="space-y-4 pt-4 border-t border-[#E8E0D9]">
+            <div className="space-y-4 pt-4 border-t border-beige-shade">
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F4156] mb-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-navy mb-2">
                   Atelier Notes &amp; Craftsmanship
                 </h3>
-                <p className="text-sm text-[#52606D] leading-relaxed">
+                <p className="text-sm text-ink-soft leading-relaxed">
                   {product.description}
                 </p>
               </div>
 
               {Object.keys(product.specifications).length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2F4156] mb-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-navy mb-2">
                     Specifications
                   </h3>
-                  <div className="rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] divide-y divide-[#E8E0D9]">
+                  <div className="rounded-xl border border-beige-shade bg-beige divide-y divide-beige-shade">
                     {Object.entries(product.specifications).map(([key, val]) => (
                       <div
                         key={key}
                         className="flex items-center justify-between gap-4 px-4 py-2 text-xs"
                       >
-                        <span className="font-medium text-[#52606D]">{key}</span>
-                        <span className="font-semibold text-[#2F4156] text-right">{String(val)}</span>
+                        <span className="font-medium text-ink-soft">{key}</span>
+                        <span className="font-semibold text-navy text-right">{String(val)}</span>
                       </div>
                     ))}
                   </div>
@@ -396,17 +393,17 @@ export function ProductDetailClient({
               )}
 
               {/* Shipping Info */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-[#52606D]">
-                <div className="flex items-center gap-2 rounded-lg bg-[#F5F1EE] p-3">
-                  <Truck className="h-4 w-4 text-[#567C8D] shrink-0" />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-ink-soft">
+                <div className="flex items-center gap-2 rounded-lg bg-beige p-3">
+                  <Truck className="h-4 w-4 text-teal shrink-0" />
                   <span>Dhaka 24–48h Express</span>
                 </div>
-                <div className="flex items-center gap-2 rounded-lg bg-[#F5F1EE] p-3">
-                  <RefreshCw className="h-4 w-4 text-[#567C8D] shrink-0" />
+                <div className="flex items-center gap-2 rounded-lg bg-beige p-3">
+                  <RefreshCw className="h-4 w-4 text-teal shrink-0" />
                   <span>7-Day Easy Exchange</span>
                 </div>
-                <div className="flex items-center gap-2 rounded-lg bg-[#F5F1EE] p-3">
-                  <ShieldCheck className="h-4 w-4 text-[#567C8D] shrink-0" />
+                <div className="flex items-center gap-2 rounded-lg bg-beige p-3">
+                  <ShieldCheck className="h-4 w-4 text-teal shrink-0" />
                   <span>Official Tax Invoice</span>
                 </div>
               </div>
@@ -417,22 +414,22 @@ export function ProductDetailClient({
 
       {/* Reviews & Submit Review Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 rounded-2xl border border-[#E8E0D9] bg-white p-6 sm:p-8 shadow-luxury space-y-5">
-          <h2 className="font-serif text-2xl font-semibold text-[#2F4156]">
+        <div className="lg:col-span-7 rounded-2xl border border-beige-shade bg-white p-6 sm:p-8 shadow-luxury space-y-5">
+          <h2 className="font-serif text-2xl font-semibold text-navy">
             Patron Reviews ({product.reviews.length})
           </h2>
 
           {product.reviews.length === 0 ? (
-            <p className="text-sm text-[#52606D]">
+            <p className="text-sm text-ink-soft">
               No reviews yet. Be the first patron to review this piece.
             </p>
           ) : (
-            <div className="space-y-4 divide-y divide-[#E8E0D9]">
+            <div className="space-y-4 divide-y divide-beige-shade">
               {product.reviews.map((r) => (
                 <div key={r.id} className="pt-4 first:pt-0">
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2 min-w-0">
-                      <span className="text-sm font-semibold text-[#2F4156] truncate">
+                      <span className="text-sm font-semibold text-navy truncate">
                         {r.customerName}
                       </span>
                       {r.isVerifiedPurchase && (
@@ -441,40 +438,40 @@ export function ProductDetailClient({
                         </span>
                       )}
                     </span>
-                    <div className="flex items-center gap-1 text-[#567C8D] shrink-0">
+                    <div className="flex items-center gap-1 text-teal shrink-0">
                       {Array.from({ length: r.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
                     </div>
                   </div>
                   {r.title && (
-                    <p className="text-xs font-semibold text-[#2F4156] mt-1">{r.title}</p>
+                    <p className="text-xs font-semibold text-navy mt-1">{r.title}</p>
                   )}
-                  <p className="text-xs text-[#52606D] mt-1 leading-relaxed">{r.comment}</p>
+                  <p className="text-xs text-ink-soft mt-1 leading-relaxed">{r.comment}</p>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl border border-[#E8E0D9] bg-white p-6 sm:p-8 shadow-luxury">
-          <h3 className="font-serif text-xl font-semibold text-[#2F4156] mb-1">
+        <div className="lg:col-span-5 rounded-2xl border border-beige-shade bg-white p-6 sm:p-8 shadow-luxury">
+          <h3 className="font-serif text-xl font-semibold text-navy mb-1">
             Write a Client Review
           </h3>
-          <p className="text-xs text-[#52606D] mb-5">
+          <p className="text-xs text-ink-soft mb-5">
             Share your impressions of the material, fit, and finishing.
           </p>
 
           {isSignedIn ? (
             <form onSubmit={handleReviewSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#2F4156] mb-1">
+              <label className="block text-xs font-medium text-navy mb-1">
                 Rating
               </label>
               <select
                 value={reviewRating}
                 onChange={(e) => setReviewRating(Number(e.target.value))}
-                className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2 text-sm text-[#2F4156]"
+                className="w-full rounded-lg border border-beige-shade bg-beige px-3.5 py-2 text-sm text-navy"
               >
                 <option value={5}>5 Stars — Exceptional</option>
                 <option value={4}>4 Stars — Very Good</option>
@@ -485,7 +482,7 @@ export function ProductDetailClient({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#2F4156] mb-1">
+              <label className="block text-xs font-medium text-navy mb-1">
                 Review Headline
               </label>
               <input
@@ -493,12 +490,12 @@ export function ProductDetailClient({
                 value={reviewTitle}
                 onChange={(e) => setReviewTitle(e.target.value)}
                 placeholder="Summarize your experience"
-                className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2 text-sm"
+                className="w-full rounded-lg border border-beige-shade bg-beige px-3.5 py-2 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#2F4156] mb-1">
+              <label className="block text-xs font-medium text-navy mb-1">
                 Detailed Review
               </label>
               <textarea
@@ -507,7 +504,7 @@ export function ProductDetailClient({
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="How does this piece look and feel?"
-                className="w-full rounded-lg border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2 text-sm"
+                className="w-full rounded-lg border border-beige-shade bg-beige px-3.5 py-2 text-sm"
               />
             </div>
 
@@ -515,19 +512,19 @@ export function ProductDetailClient({
               type="submit"
               loading={submittingReview}
               loadingText="Submitting..."
-              className="h-auto w-full rounded-xl bg-[#567C8D] py-2.5 text-xs font-semibold text-white hover:bg-[#486878]"
+              className="h-auto w-full rounded-xl bg-teal py-2.5 text-xs font-semibold text-white hover:bg-teal-hover"
             >
               Publish Review
             </LoadingButton>
             </form>
           ) : (
-            <div className="rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] p-5 text-center space-y-3">
-              <p className="text-sm text-[#52606D]">
+            <div className="rounded-xl border border-beige-shade bg-beige p-5 text-center space-y-3">
+              <p className="text-sm text-ink-soft">
                 Sign in to share your experience with this piece.
               </p>
               <Link
                 href="/auth/login"
-                className="inline-flex items-center justify-center rounded-xl bg-[#567C8D] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#486878]"
+                className="inline-flex items-center justify-center rounded-xl bg-teal px-6 py-2.5 text-xs font-semibold text-white hover:bg-teal-hover"
               >
                 Sign In
               </Link>
