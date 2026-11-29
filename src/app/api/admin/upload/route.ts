@@ -54,6 +54,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
+  // File upload is local-only: Vercel's serverless filesystem is read-only
+  // (only /tmp is writable), so writing under public/uploads can never
+  // succeed on the live site. On live, images are added by URL instead.
+  if (process.env.VERCEL) {
+    return NextResponse.json(
+      {
+        error:
+          'File upload is not available on the live site — please add the image by URL instead.',
+      },
+      { status: 400 }
+    );
+  }
+
   const file = formData.get('file');
   if (!file || typeof file === 'string') {
     return NextResponse.json({ error: 'No image file provided' }, { status: 400 });
@@ -72,8 +85,18 @@ export async function POST(request: NextRequest) {
 
   const fileName = `${Date.now()}-${Math.random().toString(16).slice(2, 8)}-${sanitizeFileName(file.name)}${ext}`;
   const dir = path.join(process.cwd(), 'public', 'uploads', typedKind);
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, fileName), Buffer.from(await file.arrayBuffer()));
+  try {
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, fileName), Buffer.from(await file.arrayBuffer()));
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          'Could not save the uploaded image. Please try again or add the image by URL instead.',
+      },
+      { status: 500 }
+    );
+  }
 
   return NextResponse.json({ url: `/uploads/${typedKind}/${fileName}` });
 }

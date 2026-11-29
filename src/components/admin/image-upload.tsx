@@ -14,7 +14,9 @@ export async function uploadImageFile(file: File, kind: UploadKind): Promise<str
   const res = await fetch('/api/admin/upload', { method: 'POST', body: formData });
   const data: { url?: string; error?: string } = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.error || 'Image upload failed');
+    // Surface the server's own message (e.g. the live-site notice that file
+    // upload is local-only) instead of a generic failure.
+    throw new Error(data?.error || `Image upload failed (HTTP ${res.status})`);
   }
   if (!data.url) {
     throw new Error('Image upload failed');
@@ -102,3 +104,4 @@ export function ImageUploadField({
     </div>
   );
 }
+
