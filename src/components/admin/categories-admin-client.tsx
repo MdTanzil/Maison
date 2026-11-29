@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Layers, Plus, Trash2 } from 'lucide-react';
+import { Layers, Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   upsertCategoryAction,
   deleteCategoryAction,
@@ -88,25 +88,68 @@ export function CategoriesAdminClient({
   const [catParentId, setCatParentId] = useState('');
   const [catImageUrl, setCatImageUrl] = useState('');
 
+  // Category being edited (null = create mode). The slug is never changed
+  // on edit, so existing category URLs keep working.
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
+  const editingCategory = editingCategoryId
+    ? categoryRows.find((c) => c.id === editingCategoryId) ?? null
+    : null;
+
+  // Parent options exclude the category being edited and all of its
+  // descendants, so an edit can never create a hierarchy cycle.
+  const invalidParentIds = new Set<string>();
+  if (editingCategoryId) {
+    const queue = [editingCategoryId];
+    while (queue.length > 0) {
+      const current = queue.shift() as string;
+      invalidParentIds.add(current);
+      for (const row of categoryRows) {
+        if (row.parentId === current) queue.push(row.id);
+      }
+    }
+  }
+
+  const startEditCategory = (c: CategoryRow) => {
+    setCatName(c.name);
+    setCatDesc(c.description);
+    setCatParentId(c.parentId ?? '');
+    setCatImageUrl(c.imageUrl ?? '');
+    setEditingCategoryId(c.id);
+  };
+
+  const cancelEditCategory = () => {
+    setEditingCategoryId(null);
+    setCatName('');
+    setCatDesc('');
+    setCatParentId('');
+    setCatImageUrl('');
+  };
+
   const [brandName, setBrandName] = useState('');
   const [brandDesc, setBrandDesc] = useState('');
   const [brandLogoUrl, setBrandLogoUrl] = useState('');
 
-  const handleCreateCategory = async (e: React.FormEvent) => {
+  const handleSaveCategory = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavingCategory(true);
     try {
       const res = await upsertCategoryAction({
+        id: editingCategoryId ?? undefined,
         name: catName,
         description: catDesc,
         imageUrl: catImageUrl || undefined,
         parentId: catParentId || null,
       });
       if (res.ok) {
-        showToast('Category Saved', `Added "${catName}" to catalog hierarchy.`);
-        setCatName('');
-        setCatDesc('');
-        setCatImageUrl('');
+        if (editingCategoryId) {
+          showToast('Category Updated', `Updated "${catName}".`);
+          cancelEditCategory();
+        } else {
+          showToast('Category Saved', `Added "${catName}" to catalog hierarchy.`);
+          setCatName('');
+          setCatDesc('');
+          setCatImageUrl('');
+        }
         const saved = res.category;
         if (saved) {
           setCategoryRows((rows) => {
@@ -122,6 +165,8 @@ export function CategoriesAdminClient({
           });
         }
         router.refresh();
+      } else {
+        showToast('Cannot Save', 'Could not save category.', 'error');
       }
     } finally {
       setSavingCategory(false);
@@ -215,21 +260,31 @@ export function CategoriesAdminClient({
                     <p className="text-[#52606D] mt-0.5">{c.description}</p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConfirm({
-                        title: 'Delete Category',
-                        message: `Delete "${c.name}" from the catalog? This cannot be undone.`,
-                        confirmLabel: 'Delete',
-                        destructive: true,
-                        onConfirm: () => handleDeleteCategory(c.id),
-                      })
-                    }
-                    className="text-[#8A949E] hover:text-rose-600 p-1.5 shrink-0"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      title="Edit category"
+                      onClick={() => startEditCategory(c)}
+                      className="text-[#8A949E] hover:text-[#567C8D] p-1.5"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setConfirm({
+                          title: 'Delete Category',
+                          message: `Delete "${c.name}" from the catalog? This cannot be undone.`,
+                          confirmLabel: 'Delete',
+                          destructive: true,
+                          onConfirm: () => handleDeleteCategory(c.id),
+                        })
+                      }
+                      className="text-[#8A949E] hover:text-rose-600 p-1.5"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -267,11 +322,11 @@ export function CategoriesAdminClient({
         {/* Forms */}
         <div className="lg:col-span-5 space-y-6">
           <form
-            onSubmit={handleCreateCategory}
+            onSubmit={handleSaveCategory}
             className="rounded-2xl border border-[#E8E0D9] bg-white p-6 shadow-luxury space-y-4 text-xs"
           >
             <h3 className="font-serif text-lg font-semibold text-[#2F4156]">
-              Create Category / Subcategory
+              {editingCategory ? 'Edit Category' : 'Create Category / Subcategory'}
             </h3>
             <div>
               <label className="block font-medium text-[#2F4156] mb-1">
@@ -285,6 +340,12 @@ export function CategoriesAdminClient({
                 placeholder="e.g. Cashmere Knitwear"
                 className="w-full rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2"
               />
+              {editingCategory && (
+                <p className="mt-1 text-[#52606D]">
+                  Slug: <span className="font-semibold">{editingCategory.slug}</span>{' '}
+                  (unchanged — existing category links keep working)
+                </p>
+              )}
             </div>
             <div>
               <label className="block font-medium text-[#2F4156] mb-1">
@@ -296,11 +357,13 @@ export function CategoriesAdminClient({
                 className="w-full rounded-xl border border-[#E8E0D9] bg-[#F5F1EE] px-3.5 py-2"
               >
                 <option value="">None (Top-Level Department)</option>
-                {categoryRows.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
+                {categoryRows
+                  .filter((c) => !invalidParentIds.has(c.id))
+                  .map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
               </select>
             </div>
             <div>
@@ -327,8 +390,17 @@ export function CategoriesAdminClient({
               className="h-auto w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#567C8D] py-2.5 text-xs font-semibold text-white hover:bg-[#486878]"
             >
               <Plus className="h-4 w-4" />
-              <span>Save Category</span>
+              <span>{editingCategory ? 'Update Category' : 'Save Category'}</span>
             </LoadingButton>
+            {editingCategory && (
+              <button
+                type="button"
+                onClick={cancelEditCategory}
+                className="h-auto w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E8E0D9] bg-white py-2.5 text-xs font-semibold text-[#2F4156] hover:bg-[#F5F1EE]"
+              >
+                Cancel
+              </button>
+            )}
           </form>
 
           <form
@@ -384,3 +456,4 @@ export function CategoriesAdminClient({
     </div>
   );
 }
+
