@@ -741,7 +741,8 @@ export async function updateOrderStatusAction(params: {
 }
 
 // Customer self-service cancel: a signed-in customer may cancel their OWN
-// order while it is still cancellable (PENDING → READY_FOR_SHIPMENT).
+// order only while it is still PENDING. Once the order is confirmed it can
+// no longer be cancelled online — the customer must contact the store.
 // Staff cancellations still go through updateOrderStatusAction.
 export async function cancelOwnOrderAction(orderId: string) {
   await ensureDatabaseReady();
@@ -759,17 +760,14 @@ export async function cancelOwnOrderAction(orderId: string) {
     return { ok: false, error: 'You can only cancel your own orders.' };
   }
 
-  const cancellable: OrderStatus[] = [
-    'PENDING',
-    'CONFIRMED',
-    'PROCESSING',
-    'READY_FOR_SHIPMENT',
-  ];
-  if (!cancellable.includes(order.status)) {
-    return {
-      ok: false,
-      error: `This order can no longer be cancelled (status: ${order.status}).`,
-    };
+  if (order.status !== 'PENDING') {
+    const error =
+      order.status === 'CANCELLED'
+        ? 'This order has already been cancelled.'
+        : order.status === 'RETURNED' || order.status === 'REFUNDED'
+        ? 'This order can no longer be cancelled. Please contact us if you need help.'
+        : 'This order can no longer be cancelled because it has been confirmed. Please contact us if you need help.';
+    return { ok: false, error };
   }
 
   try {

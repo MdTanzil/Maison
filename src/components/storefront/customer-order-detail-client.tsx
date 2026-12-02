@@ -20,8 +20,13 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 const TRACKER_STEPS = ['PLACED', 'CONFIRMED', 'SHIPPED', 'DELIVERED'] as const;
 
-const CANCELLABLE_STATUSES = [
-  'PENDING',
+// Customers may cancel only while the order is still PENDING; once it is
+// confirmed the order can no longer be cancelled online.
+const CANCELLABLE_STATUSES = ['PENDING'];
+
+// Confirmed but not yet shipped: instead of a Cancel button the customer
+// sees a note that the order can no longer be cancelled online.
+const CONFIRMED_NOT_SHIPPED_STATUSES = [
   'CONFIRMED',
   'PROCESSING',
   'READY_FOR_SHIPMENT',
@@ -137,6 +142,9 @@ export function CustomerOrderDetailClient({
   const currentStep = currentStepIndex(order.status);
   const isTerminal = currentStep === -1;
   const canCancel = CANCELLABLE_STATUSES.includes(order.status);
+  const showConfirmedNote = CONFIRMED_NOT_SHIPPED_STATUSES.includes(
+    order.status
+  );
 
   // The placement itself has no status-history row (history is written on
   // status changes), so the timeline starts with a synthesized entry.
@@ -416,6 +424,12 @@ export function CustomerOrderDetailClient({
               <X className="h-4 w-4" />
               <span>Cancel</span>
             </button>
+          )}
+          {showConfirmedNote && (
+            <p className="inline-flex items-center rounded-xl border border-beige-shade bg-beige px-4 py-2.5 text-xs text-ink-soft">
+              This order has been confirmed and can no longer be cancelled
+              online. Please contact us if you need help.
+            </p>
           )}
           <button
             type="button"
